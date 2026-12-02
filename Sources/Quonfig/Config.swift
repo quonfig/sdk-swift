@@ -42,10 +42,10 @@ public enum EvaluationReason: String, Sendable, Equatable, Codable {
 
 /// The inner value wrapper from the wire: `{ "type": <ValueType>, "value": <any> }`.
 ///
-/// Mirrors `api-delivery/internal/config/types.go` `Value` (the `confidential` /
-/// `decryptWith` fields are `omitempty` and irrelevant to frontend clients, but
-/// are decoded-if-present so a future server build that emits them never breaks
-/// the decode). `value` is polymorphic; we keep it as a `QuonfigJSONValue` so the
+/// Mirrors `api-delivery/internal/config/types.go` `Value`. Other members the
+/// server may emit (such as `confidential`) are irrelevant to frontend clients
+/// and are ignored by the decoder; frontend payloads never carry secrets.
+/// `value` is polymorphic; we keep it as a `QuonfigJSONValue` so the
 /// typed accessors in `Quonfig` can coerce it without a second parse.
 public struct WireValue: Sendable, Equatable, Codable {
     /// The inner value type tag (`bool | int | double | string | json |
